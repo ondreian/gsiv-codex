@@ -116,8 +116,10 @@ overlay that cites the counts and a control case that agrees
 (`087_observed_creature_armor.sql`), never in the harvested TSV, so the next
 harvest cannot quietly undo it.
 
-Facts a client must respect that no table holds yet live in
-`docs/game-mechanics.md`, each with its source and confidence.
+World facts this database will carry but no table holds yet live in
+`docs/game-mechanics.md`, each with its source and confidence. Game
+mechanics a client must respect live in urnon, beside the code that
+encodes them.
 
 **Ingesting a wiki page** follows `scripts/wiki-levels.sh`: fetch through the
 MediaWiki `action=parse` API, commit the TSV under `vendor/` with a `.source`
