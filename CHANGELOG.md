@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.13.2](https://github.com/ondreian/gsiv-codex/compare/gsiv-codex-v0.13.1...gsiv-codex-v0.13.2) (2026-12-23)
+
+
+### Fixed
+
+* **overlays:** Silverwood's inbound doors stay excluded ([#41](https://github.com/ondreian/gsiv-codex/issues/41)) ([3816e7b](https://github.com/ondreian/gsiv-codex/commit/3816e7bf6b9bc7c7b993019b5a34e9c0a62717f2))
+
+
+### Measured and written down
+
+* game mechanics move to urnon; keep only world-database facts ([#39](https://github.com/ondreian/gsiv-codex/issues/39)) ([02f6b24](https://github.com/ondreian/gsiv-codex/commit/02f6b246000eeed5eb9bc2b10fb6eeb847b9968b))
+
 ## [0.13.1](https://github.com/ondreian/gsiv-codex/compare/gsiv-codex-v0.13.0...gsiv-codex-v0.13.1) (2026-09-29)
 
 
