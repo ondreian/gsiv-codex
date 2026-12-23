@@ -24,6 +24,9 @@
 -- anyone whose citizenship is Wehnimer's Landing. urnon probes CITIZENSHIP at
 -- login; a character never probed pays, which is the safe way round -- the
 -- other way routes somebody with no silver into a guard's outstretched hand.
+--
+-- When the guard is on break at the pub there is no toll (Benjamin), and
+-- `give guard 5` finds nobody to give to.
 INSERT OR IGNORE INTO conditions(id, description) VALUES
   ('is-citizen:wehnimers-landing', 'the character is a citizen of Wehnimer''s Landing');
 INSERT OR IGNORE INTO condition_terms(condition_id, grp, seq, subject, key, op, value) VALUES

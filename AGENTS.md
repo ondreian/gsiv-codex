@@ -109,3 +109,19 @@ own error was**. A number without its method is not evidence.
 
 Do not invent in-game message text. Take it from a log, or from gswiki with the
 page linked.
+
+**Observed beats transcribed.** lich-5 and gswiki copy the game; a roll the game
+printed measures it. When a log contradicts harvested data, correct it in an
+overlay that cites the counts and a control case that agrees
+(`087_observed_creature_armor.sql`), never in the harvested TSV, so the next
+harvest cannot quietly undo it.
+
+World facts this database will carry but no table holds yet live in
+`docs/game-mechanics.md`, each with its source and confidence. Game
+mechanics a client must respect live in urnon, beside the code that
+encodes them.
+
+**Ingesting a wiki page** follows `scripts/wiki-levels.sh`: fetch through the
+MediaWiki `action=parse` API, commit the TSV under `vendor/` with a `.source`
+recording the fetch (a wiki has no commit to pin), and emit the loadable copy
+as `data/vocabulary/NNN_<table>.tsv`, no header row, columns in schema order.

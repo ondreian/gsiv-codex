@@ -55,14 +55,16 @@
 --
 -- **Published without the recovery.** The hundred mana is beyond a walker -- a
 -- script cannot see the game's own text and cannot know which spells the
--- character has -- and it could never be a prelude, because a prelude runs
--- every time and `push tine` on an aligned crown rotates it off. So `go door`
--- is the road, the recharge is a human's job, and a character who arrives at a
--- cold crown is told by the game: "The stone door appears to be closed" already
--- matches the `way-is-closed` pattern `(?:appears|seems) to be closed\.$`.
+-- character has. Whether the recharge could ever be a prelude is open: a
+-- prelude runs every time, and whether `push tine` on an aligned crown
+-- rotates it off and shuts an open door has not been measured (urnon#898
+-- tests it on GST). Until then `go door` is the road, the recharge is a
+-- human's job, and a character who arrives at a cold crown is told by the
+-- game: "The stone door appears to be closed" already matches the
+-- `way-is-closed` pattern `(?:appears|seems) to be closed\.$`.
 INSERT OR REPLACE INTO edge_overlays(from_uid, to_uid, command, class, time_ms, source, note) VALUES
   (4561131, 4562001, 'go door', 'walk', 12000, 'manual',
-   'The door under the crown of Aenatumgana, and the only way into the Cavern of Ages. Opens when the crown is charged, which is a property of the crown and not of the character -- measured 2026-09-15: found closed, recharged by hand, walked through. The recharge is push tine until a stone meets its own word, 100 mana cast at the crown, touch crown, say Aenatumgana; it is not published because a walker cannot choose spells and pushing the tine on an aligned crown would shut a door that was open.');
+   'The door under the crown of Aenatumgana, and the only way into the Cavern of Ages. Opens when the crown is charged, which is a property of the crown and not of the character -- measured 2026-09-15: found closed, recharged by hand, walked through. The recharge is push tine until a stone meets its own word, 100 mana cast at the crown, touch crown, say Aenatumgana; it is not published because a walker cannot choose spells; whether it could be a prelude (pushing the tine on an aligned crown may shut an open door) is open until urnon#898 measures it.');
 
 INSERT OR REPLACE INTO script_edge_disposition(from_uid, to_uid, excerpt, disposition, reason) VALUES
   (4561131, 4562001,
