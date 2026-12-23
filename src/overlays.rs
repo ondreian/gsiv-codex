@@ -24,7 +24,10 @@ pub fn apply(conn: &Connection) -> rusqlite::Result<usize> {
           WHERE EXISTS (SELECT 1 FROM rooms r WHERE r.uid = o.from_uid)
             AND EXISTS (SELECT 1 FROM rooms r WHERE r.uid = o.to_uid)
             AND NOT EXISTS (SELECT 1 FROM ambiguous_commands a
-                             WHERE a.from_uid = o.from_uid AND a.command = o.command)",
+                             WHERE a.from_uid = o.from_uid AND a.command = o.command)
+            AND NOT EXISTS (SELECT 1 FROM script_edge_disposition d
+                             WHERE d.from_uid = o.from_uid AND d.to_uid = o.to_uid
+                               AND d.disposition = 'excluded')",
         [],
     )?;
 
@@ -33,7 +36,10 @@ pub fn apply(conn: &Connection) -> rusqlite::Result<usize> {
         "INSERT OR REPLACE INTO script_edge_disposition(from_uid, to_uid, disposition, reason)
          SELECT o.from_uid, o.to_uid, 'overlay', ''
            FROM edge_overlays o
-          WHERE o.source = 'script-extract'",
+          WHERE o.source = 'script-extract'
+            AND NOT EXISTS (SELECT 1 FROM script_edge_disposition d
+                             WHERE d.from_uid = o.from_uid AND d.to_uid = o.to_uid
+                               AND d.disposition = 'excluded')",
         [],
     )?;
 
@@ -83,6 +89,36 @@ mod tests {
         )
         .expect("fixture");
         conn
+    }
+
+    /// An exclusion is a decision; an extract of the same edge never reopens it.
+    #[test]
+    fn an_excluded_edge_stays_excluded_whatever_overlays_say() {
+        let conn = fixture();
+        conn.execute_batch(
+            "INSERT INTO script_edge_disposition(from_uid,to_uid,disposition,reason)
+                  VALUES (1,3,'excluded','members only');
+             INSERT INTO edge_overlays(from_uid,to_uid,command,class,time_ms,source,note)
+                  VALUES (1,3,'go door','walk',200,'script-extract','');",
+        )
+        .expect("seed");
+        apply(&conn).expect("apply");
+        let routed: i64 = conn
+            .query_row(
+                "SELECT count(*) FROM edges WHERE from_uid=1 AND to_uid=3",
+                [],
+                |r| r.get(0),
+            )
+            .expect("count");
+        assert_eq!(routed, 0, "the door is not published");
+        let disposition: String = conn
+            .query_row(
+                "SELECT disposition FROM script_edge_disposition WHERE from_uid=1 AND to_uid=3",
+                [],
+                |r| r.get(0),
+            )
+            .expect("disposition");
+        assert_eq!(disposition, "excluded");
     }
 
     /// The thing option C exists for: an assertion outranks the import.

@@ -658,10 +658,6 @@ INSERT INTO edge_overlays(from_uid, to_uid, command, class, time_ms, source, not
 INSERT INTO edge_overlays(from_uid, to_uid, command, class, time_ms, source, note) VALUES (4291007, 4291008, 'southwest', 'walk', 200, 'script-extract', '');
 INSERT INTO edge_overlays(from_uid, to_uid, command, class, time_ms, source, note) VALUES (4291052, 4293042, 'swim nook', 'walk', 200, 'script-extract', '');
 INSERT INTO edge_overlays(from_uid, to_uid, command, class, time_ms, source, note) VALUES (4293042, 4291052, 'swim stream', 'walk', 200, 'script-extract', '');
-INSERT INTO edge_overlays(from_uid, to_uid, command, class, time_ms, source, note) VALUES (4384001, 4384004, 'go door', 'walk', 200, 'script-extract', '');
-INSERT INTO edge_overlays(from_uid, to_uid, command, class, time_ms, source, note) VALUES (4384002, 4384004, 'go door', 'walk', 200, 'script-extract', '');
-INSERT INTO edge_overlays(from_uid, to_uid, command, class, time_ms, source, note) VALUES (4384003, 4384004, 'go door', 'walk', 200, 'script-extract', '');
-INSERT INTO edge_overlays(from_uid, to_uid, command, class, time_ms, source, note) VALUES (4384070, 4384004, 'go door', 'walk', 200, 'script-extract', '');
 INSERT INTO edge_overlays(from_uid, to_uid, command, class, time_ms, source, note) VALUES (4560013, 4560020, 'climb cliff', 'walk', 200, 'script-extract', '');
 INSERT INTO edge_overlays(from_uid, to_uid, command, class, time_ms, source, note) VALUES (4560019, 4560029, 'climb cliff', 'walk', 200, 'script-extract', '');
 INSERT INTO edge_overlays(from_uid, to_uid, command, class, time_ms, source, note) VALUES (4560020, 4560013, 'climb cliff', 'walk', 200, 'script-extract', '');
