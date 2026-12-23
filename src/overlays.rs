@@ -104,9 +104,11 @@ mod tests {
         .expect("seed");
         apply(&conn).expect("apply");
         let routed: i64 = conn
-            .query_row("SELECT count(*) FROM edges WHERE from_uid=1 AND to_uid=3", [], |r| {
-                r.get(0)
-            })
+            .query_row(
+                "SELECT count(*) FROM edges WHERE from_uid=1 AND to_uid=3",
+                [],
+                |r| r.get(0),
+            )
             .expect("count");
         assert_eq!(routed, 0, "the door is not published");
         let disposition: String = conn
