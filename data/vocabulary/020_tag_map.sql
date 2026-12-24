@@ -157,6 +157,8 @@ INSERT INTO tag_map(pattern, type, mode, detail) VALUES ('cuctucae berry', 'herb
 INSERT INTO tag_map(pattern, type, mode, detail) VALUES ('cumin seeds', 'herb', 'exact', 'cumin_seeds');
 INSERT INTO tag_map(pattern, type, mode, detail) VALUES ('curly garlic scapes', 'herb', 'exact', 'curly_garlic_scapes');
 INSERT INTO tag_map(pattern, type, mode, detail) VALUES ('curly leaf parsley', 'herb', 'exact', 'curly_leaf_parsley');
+INSERT INTO tag_map(pattern, type, mode, detail) VALUES ('debt', 'debt_office', 'exact', '');
+INSERT INTO tag_map(pattern, type, mode, detail) VALUES ('debts', 'debt_office', 'exact', '');
 INSERT INTO tag_map(pattern, type, mode, detail) VALUES ('daggerstalk mushroom', 'herb', 'exact', 'daggerstalk_mushroom');
 INSERT INTO tag_map(pattern, type, mode, detail) VALUES ('daggit root', 'herb', 'exact', 'daggit_root');
 INSERT INTO tag_map(pattern, type, mode, detail) VALUES ('dark blue honeyberries', 'herb', 'exact', 'dark_blue_honeyberries');

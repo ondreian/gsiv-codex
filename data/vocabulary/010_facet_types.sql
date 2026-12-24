@@ -6,6 +6,7 @@
 INSERT INTO facet_types(type, class, description) VALUES ('adventurers_guild', 'poi', 'Adventurer''s Guild (bounties)');
 INSERT INTO facet_types(type, class, description) VALUES ('alchemist', 'poi', 'alchemy supplies');
 INSERT INTO facet_types(type, class, description) VALUES ('bank', 'poi', 'currency exchange / bank teller');
+INSERT INTO facet_types(type, class, description) VALUES ('debt_office', 'poi', 'town clerk who takes PAY for fines and healer fees');
 INSERT INTO facet_types(type, class, description) VALUES ('forge', 'poi', 'smithy / forge');
 INSERT INTO facet_types(type, class, description) VALUES ('furrier', 'poi', 'skins and pelts buyer');
 INSERT INTO facet_types(type, class, description) VALUES ('herbalist', 'poi', 'herb buyer (herb bounties are turned in here)');
