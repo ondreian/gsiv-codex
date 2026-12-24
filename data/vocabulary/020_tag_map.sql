@@ -231,6 +231,9 @@ INSERT INTO tag_map(pattern, type, mode, detail) VALUES ('frostweed', 'herb', 'e
 INSERT INTO tag_map(pattern, type, mode, detail) VALUES ('furrier', 'furrier', 'exact', '');
 INSERT INTO tag_map(pattern, type, mode, detail) VALUES ('herbalist', 'herbalist', 'exact', '');
 INSERT INTO tag_map(pattern, type, mode, detail) VALUES ('herbalist2', 'herbalist', 'exact', '');
+-- `npchealer`, not `healer`: that tag also marks the Hinterwilds alchemist
+-- (7503253), a shop.
+INSERT INTO tag_map(pattern, type, mode, detail) VALUES ('npchealer', 'healer', 'exact', '');
 INSERT INTO tag_map(pattern, type, mode, detail) VALUES ('fuzzy peach', 'herb', 'exact', 'fuzzy_peach');
 INSERT INTO tag_map(pattern, type, mode, detail) VALUES ('garlic', 'herb', 'exact', 'garlic');
 INSERT INTO tag_map(pattern, type, mode, detail) VALUES ('gemshop', 'gem_dealer', 'exact', '');
