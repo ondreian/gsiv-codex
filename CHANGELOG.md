@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.14.0](https://github.com/ondreian/gsiv-codex/compare/gsiv-codex-v0.13.2...gsiv-codex-v0.14.0) (2026-12-25)
+
+
+### New
+
+* **vocabulary:** the debt office, where fines and healer fees are paid ([#43](https://github.com/ondreian/gsiv-codex/issues/43)) ([d90802c](https://github.com/ondreian/gsiv-codex/commit/d90802cbfae4cb5732a60bdd633b60364ed2c7b1))
+* **vocabulary:** the town healer, who treats wounds for a fee ([#42](https://github.com/ondreian/gsiv-codex/issues/42)) ([15924d0](https://github.com/ondreian/gsiv-codex/commit/15924d0978aa9e862c097fa42c4f9d88f2ee079a))
+
 ## [0.13.2](https://github.com/ondreian/gsiv-codex/compare/gsiv-codex-v0.13.1...gsiv-codex-v0.13.2) (2026-12-23)
 
 
