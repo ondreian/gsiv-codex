@@ -413,3 +413,18 @@ fn every_damage_type_has_its_crits_and_some_kill() {
     let fatal = count("SELECT CAST(COUNT(*) AS TEXT) FROM crit_ranks WHERE fatal = 1");
     assert!(fatal >= Some(300), "fatal crits: {fatal:?}");
 }
+
+/// "You are already standing." answers `stand`; read as a missing exit, it
+/// closed a good door on a walker (2026-12-25).
+#[test]
+fn already_standing_is_not_a_missing_exit() {
+    let Some(conn) = codex() else { return };
+    let already = rows(
+        &conn,
+        "SELECT pattern FROM failure_patterns WHERE pattern LIKE '^You are already%'",
+    );
+    assert_eq!(already.len(), 1, "{already:?}");
+    for posture in [" standing", " kneeling"] {
+        assert!(already[0].contains(posture), "{posture}: {already:?}");
+    }
+}
