@@ -17,7 +17,14 @@ INSERT INTO condition_terms(condition_id, grp, seq, subject, key, op, value) VAL
 
 INSERT INTO preludes(id, description, condition_id) VALUES
   ('search-for-the-exit',
-   'The exit is not visible until you look for it. 72 edges, measured; unconditional, because looking always works.',
+   'The exit is not visible until you look for it. Unconditional, because looking always works.',
+   NULL),
+  -- A bare search finds nothing in these two; the game wants to be told where.
+  ('search-the-wall',
+   'The crevice in the Pool below the Hill of Ice shows only to a search of the wall.',
+   NULL),
+  ('search-the-tunnel',
+   'The way on shows only to a search of the tunnel, as the mapdb has it.',
    NULL),
   ('kneel-to-fit',
    'A low passage. 39 edges, measured.',
@@ -25,6 +32,8 @@ INSERT INTO preludes(id, description, condition_id) VALUES
 
 INSERT INTO prelude_steps(prelude_id, seq, command, expect) VALUES
   ('search-for-the-exit', 0, 'search', ''),
+  ('search-the-wall',     0, 'search wall', ''),
+  ('search-the-tunnel',   0, 'search tunnel', ''),
   ('kneel-to-fit',        0, 'kneel',  'You kneel');
 
 -- The brass ring in the Antechamber of the Hill of Ice.
