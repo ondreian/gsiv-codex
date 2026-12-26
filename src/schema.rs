@@ -94,6 +94,10 @@ const MIGRATIONS: &[(&str, &str)] = &[
         "027_give_silver",
         include_str!("../schema/027_give_silver.sql"),
     ),
+    (
+        "028_gem_regions",
+        include_str!("../schema/028_gem_regions.sql"),
+    ),
 ];
 
 /// How many migrations this build knows.

@@ -1,0 +1,6 @@
+# Where each gem is found. Players keep this page; it has no commit to pin,
+# so this records the fetch. Re-run scripts/wiki-gems.sh for a new one.
+url=https://gswiki.play.net/List_of_gems
+fetched=2026-12-26
+rows=501
+no_place_given=60

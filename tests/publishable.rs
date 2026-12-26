@@ -428,3 +428,28 @@ fn already_standing_is_not_a_missing_exit() {
         assert!(already[0].contains(posture), "{posture}: {already:?}");
     }
 }
+
+/// A bounty's gem is looked up by the name the game gives it, without its
+/// article, and a gem of one place must not also say `Any`.
+#[test]
+fn gems_say_which_region_they_are_found_in() {
+    let Some(conn) = codex() else { return };
+    let regions = |gem: &str| {
+        rows(
+            &conn,
+            &format!("SELECT region FROM gem_regions WHERE gem = '{gem}'"),
+        )
+    };
+    assert_eq!(regions("glossy black doomstone"), ["The Rift"]);
+    assert_eq!(regions("uncut emerald"), ["Any"]);
+    let both = rows(
+        &conn,
+        "SELECT gem FROM gem_regions GROUP BY gem HAVING count(*) > 1 AND sum(region = 'Any') > 0",
+    );
+    assert!(both.is_empty(), "{both:?}");
+    let articled = rows(
+        &conn,
+        "SELECT gem FROM gem_regions WHERE gem GLOB 'a *' OR gem GLOB 'an *' OR gem GLOB 'some *'",
+    );
+    assert!(articled.is_empty(), "{articled:?}");
+}
