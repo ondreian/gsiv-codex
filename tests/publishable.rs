@@ -511,7 +511,7 @@ fn the_crown_doors_steps_know_its_answers() {
         ),
         (
             "A deep grinding sound rumbles through the howl of the winds.  Slowly, the stone door begins to rise, drawing upwards into the top of its frame.",
-            "You say, \"Aenatumgana.\"",
+            "A deep grinding sound rumbles through the howl of the winds.  Slowly, the door begins to close, creeping downwards from the top of its stone frame.  Within a short time, it has closed completely, sealing the entrance into the mountain.",
         ),
     ];
     assert_eq!(expect.len(), answers.len());
@@ -524,6 +524,8 @@ fn the_crown_doors_steps_know_its_answers() {
         ("reflective glass stone aligned with the word 'Honor'", true),
         ("clear crystal stone aligned with the word 'Truth'", true),
         ("flawless silver stone aligned with the word 'Faith'", true),
+        ("dull grey stone aligned with the word 'Humility'", true),
+        ("veil iron stone aligned with the word 'Courage'", true),
         ("clear crystal stone aligned with the word 'Honor'", false),
         ("veil iron stone aligned with the word 'Faith'", false),
     ] {
@@ -533,4 +535,10 @@ fn the_crown_doors_steps_know_its_answers() {
         assert_eq!(expect[0].is_match(&turned), right, "{turned}");
     }
     assert!(!expect[1].is_match("You touch the crown.  It feels ice-cold."));
+    assert!(!expect[2].is_match("You say, \"Aenatumgana.\""));
+    let priced = rows(
+        &conn,
+        "SELECT send || ': ' || price FROM edge_recovery_steps WHERE price <> ''",
+    );
+    assert_eq!(priced, ["touch crown: all your mana"]);
 }

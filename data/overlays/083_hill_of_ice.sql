@@ -66,8 +66,8 @@
 -- one tine on and leaves the words, so its answer names the same word each
 -- time and a new stone. The order of both is fixed, so when one pair is right
 -- all six are. From a wrong start that is five pushes at most; from a right
--- one, pushed without looking first, six. The stones sometimes shift by
--- themselves between openings, so the bound is eight.
+-- one, pushed without looking first, six. The bound is eight, for a little
+-- room.
 --
 -- The word a push names differs between openings: Honor, Truth, Faith and
 -- Piety were seen. Reflective glass with Honor, clear crystal with Truth,
@@ -76,16 +76,18 @@
 -- right one.
 --
 -- **The door shuts itself** after 60 s (four openings, 59.8 to 60.7 s), and the
--- crown spins to a new place: "Suddenly, the crown and the tines around it
--- begin to spin in opposite directions." No pair can be remembered. While it
--- is open the ring is held, "You grasp the top tine and try to turn it, but it
--- won't even budge.", and pushing does not shut it. That answer ends the
--- recovery.
+-- crown then spins to a new setting by itself: "Suddenly, the crown and the
+-- tines around it begin to spin in opposite directions." No pair can be
+-- remembered. While it is open the ring is held, "You grasp the top tine and
+-- try to turn it, but it won't even budge.", and pushing does not shut it. That
+-- answer fails the first step although the way is open, as when someone else
+-- opens it first: send `go door` once more before giving the way up.
 --
--- **Not measured:** a touch with 0 mana.
+-- **1 mana is enough**: the touch gave the same answers and the door opened.
+-- Exactly 0 is not measured.
 INSERT OR REPLACE INTO edge_overlays(from_uid, to_uid, command, class, time_ms, source, note) VALUES
   (4561131, 4562001, 'go door', 'walk', 12000, 'manual',
-   'The door under the crown of Aenatumgana, and the only way into the Cavern of Ages. Found closed, it is opened by the edge''s own recovery (edge_recovery_steps): turn the ring until a stone meets its own word, touch crown, say Aenatumgana. The touch takes all the mana the character has when the crown is not charged, and none when it is (one recording); a touch with 0 mana is not measured. Measured 2026-09-15 and 2026-12-26.');
+   'The door under the crown of Aenatumgana, and the way on foot into the Cavern of Ages; Symbol of Seeking also goes there. Found closed, it is opened by the edge''s own recovery (edge_recovery_steps): turn the ring until a stone meets its own word, touch crown, say Aenatumgana. The touch takes all the mana the character has when the crown is not charged, and none when it is (one recording); 1 mana is enough, and exactly 0 is not measured. Measured 2026-09-15 and 2026-12-26.');
 
 INSERT OR REPLACE INTO edge_recovery_steps
   (from_uid, to_uid, command, class_id, seq, action, send, price, expect, again, attempts) VALUES
