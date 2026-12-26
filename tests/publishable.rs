@@ -447,9 +447,16 @@ fn gems_say_which_region_they_are_found_in() {
         "SELECT gem FROM gem_regions GROUP BY gem HAVING count(*) > 1 AND sum(region = 'Any') > 0",
     );
     assert!(both.is_empty(), "{both:?}");
-    let articled = rows(
-        &conn,
-        "SELECT gem FROM gem_regions WHERE gem GLOB 'a *' OR gem GLOB 'an *' OR gem GLOB 'some *'",
+    assert_eq!(
+        regions("beige clam shell"),
+        ["River's Rest", "Solhaven"],
+        "the page writes a note after this name"
     );
-    assert!(articled.is_empty(), "{articled:?}");
+    let not_names = rows(
+        &conn,
+        "SELECT gem FROM gem_regions
+          WHERE gem GLOB 'a *' OR gem GLOB 'an *' OR gem GLOB 'some *'
+             OR gem GLOB '*[()|]*' OR instr(gem, char(39, 39)) > 0",
+    );
+    assert!(not_names.is_empty(), "{not_names:?}");
 }

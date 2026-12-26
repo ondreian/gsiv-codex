@@ -2,5 +2,6 @@
 # so this records the fetch. Re-run scripts/wiki-gems.sh for a new one.
 url=https://gswiki.play.net/List_of_gems
 fetched=2026-12-26
-rows=501
-no_place_given=60
+rows=496
+no_place_given=58
+# Not one gem each, so left out: tiny (color) pearl; (size) black pearl; (size) grey pearl; (size) pink pearl; (size) white pearl

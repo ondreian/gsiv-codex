@@ -12,7 +12,7 @@
 -- nowhere".
 CREATE TABLE gem_regions (
     -- As an item's name has it, without its article: `glossy black doomstone`.
-    gem     TEXT NOT NULL,
+    gem     TEXT NOT NULL COLLATE NOCASE,
     -- As the page names it: `The Rift`, `Elven Nations`. `Any` is everywhere.
     region  TEXT NOT NULL,
     PRIMARY KEY (gem, region)

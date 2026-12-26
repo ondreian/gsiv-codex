@@ -17,7 +17,7 @@ import datetime
 import re
 import sys
 
-rows, unplaced = set(), 0
+rows, named, patterns = set(), set(), []
 for line in open(sys.argv[1], encoding="utf-8"):
     if "Gem table entry" not in line:
         continue
@@ -31,14 +31,19 @@ for line in open(sys.argv[1], encoding="utf-8"):
     name = name or next((c for c in cells if c), None)
     if name is None:
         sys.exit(f"no gem name in: {line.strip()}")
-    gem = re.sub(r"^(an?|some) ", "", name).lower()
+    gem = re.sub(r"^(an?|some) ", "", name)
+    gem = re.sub(r"\s*''.*?''", "", gem).strip()  # "(jarrable)", a note
+    if "(" in gem:  # "(size) black pearl" stands for several, and names none
+        patterns.append(gem)
+        continue
+    named.add(gem)
     place = cells[-1] if len(cells) > cells.index(name) + 2 else ""
     # "Trap" is a gem out of a trapped box, not a place.
     places = [p.strip() for p in place.split(",")]
     places = ["Any" if p == "All" else p for p in places if p not in ("", "Trap")]
-    unplaced += not places
     rows.update((gem, p) for p in places)
 
+unplaced = len(named - {gem for gem, _ in rows})
 if len(rows) < 400:
     sys.exit(f"only {len(rows)} rows parsed; the page shape probably changed")
 
@@ -50,6 +55,7 @@ with open("vendor/wiki_gems.source", "w", encoding="utf-8") as f:
         "# so this records the fetch. Re-run scripts/wiki-gems.sh for a new one.\n"
         "url=https://gswiki.play.net/List_of_gems\n"
         f"fetched={datetime.date.today()}\nrows={len(rows)}\nno_place_given={unplaced}\n"
+        f"# Not one gem each, so left out: {'; '.join(patterns)}\n"
     )
 print(f"{len(rows)} rows, {unplaced} gems with no place given")
 PY
