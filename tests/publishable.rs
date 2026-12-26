@@ -479,14 +479,14 @@ fn every_recovery_answers_a_known_failure_on_a_published_edge() {
     let unbounded = rows(
         &conn,
         "SELECT CAST(seq AS TEXT) FROM edge_recovery_steps
-          WHERE (action = 'cycle' AND attempts <= 0) OR (action = 'mana' AND mana <= 0)",
+          WHERE action = 'cycle' AND attempts <= 0",
     );
     assert!(unbounded.is_empty(), "steps with no bound: {unbounded:?}");
 }
 
 /// The crown door's patterns against lines the game sent, the answers that
 /// mean it did not work included: a step that takes one of those goes on to
-/// spend a hundred mana on nothing.
+/// say the name to a shut door.
 #[test]
 fn the_crown_doors_steps_know_its_answers() {
     let Some(conn) = codex() else { return };
@@ -504,10 +504,6 @@ fn the_crown_doors_steps_know_its_answers() {
         (
             "Slowly, the stone ring surrounding the crown rotates, finally stopping with the tine set with the milky white stone aligned with the word 'Piety'.",
             "Slowly, the stone ring surrounding the crown rotates, finally stopping with the tine set with the dull grey stone aligned with the word 'Piety'.",
-        ),
-        (
-            "The aura surrounding the crown flares for a moment, then subsides to a steady brilliance.",
-            "A soft glow surrounds the bas-relief crown for a moment, but quickly fades away.",
         ),
         (
             "You reach out to touch the crown.  As your fingertips trace the outlines of the drakes worked into its surface, it flares blindingly and a tremendous surge of energy flows into you.",
@@ -536,5 +532,5 @@ fn the_crown_doors_steps_know_its_answers() {
             .replace("milky white stone aligned with the word 'Piety'", pair);
         assert_eq!(expect[0].is_match(&turned), right, "{turned}");
     }
-    assert!(!expect[2].is_match("You touch the crown.  It feels ice-cold."));
+    assert!(!expect[1].is_match("You touch the crown.  It feels ice-cold."));
 }

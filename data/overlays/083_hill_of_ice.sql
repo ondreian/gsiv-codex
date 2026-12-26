@@ -27,33 +27,38 @@
 -- closed.", which is `way-is-closed`. That class's general remedy is wrong
 -- here: `open door` answers "There doesn't seem to be any way to do that."
 --
--- **Never a prelude.** On a charged crown, turning the ring answers "The aura
--- surrounding the crown fades away." and the mana is lost.
+-- **Never a prelude.** The routine takes all the mana the character has, and an
+-- open door needs none of it.
 --
--- **Measured** at the door by a level 100 Ranger, 2026-09-15:
+-- **Measured** at the door by a level 100 Ranger, 2026-09-15 and 2026-12-26:
 --
 --   push tine         -> "Slowly, the stone ring surrounding the crown
 --                         rotates, finally stopping with the tine set with
---                         the dull grey stone aligned with the word 'Piety'."
---                         <- wrong pair, push again
---   push tine         -> "... the milky white stone aligned with the word
---                         'Piety'."                            <- right pair
---   cast crown (50)   -> "A faint aura begins to emanate from the crown."
---   cast crown (50)   -> "The aura surrounding the crown flares for a moment,
---                         then subsides to a steady brilliance."
---   touch crown       -> "You reach out to touch the crown.  As your
---                         fingertips trace ..."
+--                         the milky white stone aligned with the word
+--                         'Honor'."                 <- wrong pair, push again
+--   push tine         -> "... the reflective glass stone aligned with the word
+--                         'Honor'."                            <- right pair
+--   touch crown       -> "You feel your energy level ebb as power drains from
+--                         within you.", then "You reach out to touch the
+--                         crown.  As your fingertips trace ..."
 --   say Aenatumgana   -> "A deep grinding sound rumbles through the howl of
 --                         the winds.  Slowly, the stone door begins to rise
---                         ...", and the crown's aura flickers out
+--                         ..."
 --   go door           -> [Antechamber, Hill of Ice]
 --
+-- **The price is all your mana**, and a hundred cast first is the mapdb's way
+-- round it. With the crown uncharged the touch took everything: 382 to 0, and
+-- 71 to 0. With 100 mana cast at it first ("The aura surrounding the
+-- crown flares for a moment, then subsides to a steady brilliance.") it took
+-- none, in the one recording there is. The cast is not published: it needs
+-- spells to spare and armor that lets them through, and the door opens without
+-- it. Turning the ring takes a charge away: "The aura surrounding the crown
+-- fades away."
+--
 -- **The pairing is the puzzle and it is easy to miss.** Each stone must meet
--- its own word. A first attempt stopped with veil iron on Piety. Each cast
--- then answered "A soft glow surrounds the bas-relief crown for a moment, but
--- quickly fades away.", yet a look still said "bathed in a brilliant aura";
--- the touch answered "You touch the crown.  It feels hot." and the door stayed
--- shut.
+-- its own word. On a wrong pair the touch answers "You touch the crown.  It
+-- feels ice-cold.", or "It feels hot." on a charged crown, takes nothing, and
+-- the door stays shut. Saying the word without a touch does nothing.
 --
 -- **How the ring turns**, 2026-12-26. Six tines, each with a word and a stone,
 -- and `look tine` lists all six pairs: "The fourth tine is aligned with the
@@ -70,38 +75,26 @@
 -- the other two pairs are the mapdb's, and `look tine` showed them beside a
 -- right one.
 --
--- **The door shuts itself** 60 s after it opens (one opening timed), and the
+-- **The door shuts itself** after 60 s (four openings, 59.8 to 60.7 s), and the
 -- crown spins to a new place: "Suddenly, the crown and the tines around it
--- begin to spin in opposite directions." No pair can be remembered.
+-- begin to spin in opposite directions." No pair can be remembered. While it
+-- is open the ring is held, "You grasp the top tine and try to turn it, but it
+-- won't even budge.", and pushing does not shut it. That answer ends the
+-- recovery.
 --
--- **The charge does not open it; it spares your mana.** On a right pair with
--- no charge, the touch says first "You feel your energy level ebb as power
--- drains from within you.", then the same "You reach out to touch the
--- crown.", and the door opens. It took all the mana there was: 382 to 0, and
--- 71 to 0. With the crown charged the touch took none. On a wrong pair with
--- no charge the answer is "You touch the crown.  It feels ice-cold." and
--- nothing is taken. Saying the word without a touch does nothing.
---
--- **Not measured:** a touch with 0 mana; whether spells of under 50 mana
--- charge the crown, and what the casts between the first and the last answer;
--- whether turning the ring shuts an open door. The mapdb also knows "You grasp
--- the top tine and try to turn it, but it won't even budge." and answers it
--- with the touch alone, no mana. What state the crown is in then is unknown,
--- so it is not published: that answer ends the recovery.
+-- **Not measured:** a touch with 0 mana.
 INSERT OR REPLACE INTO edge_overlays(from_uid, to_uid, command, class, time_ms, source, note) VALUES
   (4561131, 4562001, 'go door', 'walk', 12000, 'manual',
-   'The door under the crown of Aenatumgana, and the only way into the Cavern of Ages. Found closed, it is opened by the edge''s own recovery (edge_recovery_steps): turn the ring until a stone meets its own word, 100 mana at the crown (without it the touch takes all you have), touch crown, say Aenatumgana. Measured 2026-09-15 and 2026-12-26.');
+   'The door under the crown of Aenatumgana, and the only way into the Cavern of Ages. Found closed, it is opened by the edge''s own recovery (edge_recovery_steps): turn the ring until a stone meets its own word, touch crown, say Aenatumgana. The touch takes all the mana the character has when the crown is not charged, and none when it is (one recording); a touch with 0 mana is not measured. Measured 2026-09-15 and 2026-12-26.');
 
 INSERT OR REPLACE INTO edge_recovery_steps
-  (from_uid, to_uid, command, class_id, seq, action, send, target, mana, expect, again, attempts) VALUES
-  (4561131, 4562001, 'go door', 'way-is-closed', 1, 'cycle', 'push tine', '', 0,
+  (from_uid, to_uid, command, class_id, seq, action, send, price, expect, again, attempts) VALUES
+  (4561131, 4562001, 'go door', 'way-is-closed', 1, 'cycle', 'push tine', '',
    '^Slowly, the stone ring surrounding the crown rotates, finally stopping with the tine set with the (?:reflective glass stone aligned with the word ''Honor''|clear crystal stone aligned with the word ''Truth''|milky white stone aligned with the word ''Piety''|dull grey stone aligned with the word ''Humility''|flawless silver stone aligned with the word ''Faith''|veil iron stone aligned with the word ''Courage'')',
    '^Slowly, the stone ring surrounding the crown rotates, finally stopping with the tine set with the ', 8),
-  (4561131, 4562001, 'go door', 'way-is-closed', 2, 'mana', '', 'crown', 100,
-   '^The aura surrounding the crown flares for a moment, then subsides to a steady brilliance\.', '', 0),
-  (4561131, 4562001, 'go door', 'way-is-closed', 3, 'send', 'touch crown', '', 0,
+  (4561131, 4562001, 'go door', 'way-is-closed', 2, 'send', 'touch crown', 'all your mana',
    '^You reach out to touch the crown\.', '', 0),
-  (4561131, 4562001, 'go door', 'way-is-closed', 4, 'send', 'say Aenatumgana', '', 0,
+  (4561131, 4562001, 'go door', 'way-is-closed', 3, 'send', 'say Aenatumgana', '',
    '^A deep grinding sound rumbles through the howl of the winds\.  Slowly, the stone door begins to rise', '', 0);
 
 INSERT OR REPLACE INTO script_edge_disposition(from_uid, to_uid, excerpt, disposition, reason) VALUES

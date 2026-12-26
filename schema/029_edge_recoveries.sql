@@ -11,7 +11,7 @@
 -- class's remedies, and then sends the move again.
 --
 -- **It is not a prelude** (008). A prelude runs on every pass, and here a
--- needless pass does harm: turning the ring takes the crown's charge away.
+-- needless pass does harm: the crown takes all the mana a character has.
 --
 -- Every step says what the game answers when it worked, because the next one
 -- is wasted or worse without it. A step whose answer never comes ends the
@@ -33,14 +33,11 @@ CREATE TABLE edge_recovery_steps (
     --   send   send `send` once.
     --   cycle  send `send` until the answer is `expect`, at most `attempts`
     --          times.
-    --   mana   spend `mana` at `target`, with any spells. Which ones is a
-    --          fact about the character, so it is the client's to choose. A
-    --          client that cannot supply it should find out before step one.
-    action   TEXT    NOT NULL CHECK (action IN ('send', 'cycle', 'mana')),
-    send     TEXT    NOT NULL DEFAULT '',
-    -- `mana` only: the thing to cast at, as the game's commands name it.
-    target   TEXT    NOT NULL DEFAULT '',
-    mana     INTEGER NOT NULL DEFAULT 0 CHECK (mana >= 0),
+    action   TEXT    NOT NULL CHECK (action IN ('send', 'cycle')),
+    send     TEXT    NOT NULL CHECK (send <> ''),
+    -- What the step takes from the character, in words, empty for nothing: a
+    -- client says it before step one, so that the price is never a surprise.
+    price    TEXT    NOT NULL DEFAULT '',
     -- A regex for the answer that means it worked, anchored to the start of
     -- its line: a character's own words, and anybody else's, come back as a
     -- line too, and a quoted answer is not an answer.
@@ -52,8 +49,5 @@ CREATE TABLE edge_recovery_steps (
     attempts INTEGER NOT NULL DEFAULT 0 CHECK (attempts >= 0),
     CHECK ((action = 'cycle') = (again <> '')),
     CHECK ((action = 'cycle') = (attempts > 0)),
-    CHECK ((action = 'mana') = (mana > 0)),
-    CHECK ((action = 'mana') = (target <> '')),
-    CHECK ((action = 'mana') = (send = '')),
     PRIMARY KEY (from_uid, to_uid, command, class_id, seq)
 ) WITHOUT ROWID;
