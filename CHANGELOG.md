@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.16.0](https://github.com/ondreian/gsiv-codex/compare/gsiv-codex-v0.15.0...gsiv-codex-v0.16.0) (2026-12-26)
+
+
+### New
+
+* **overlays:** the crown door says how it is opened ([#48](https://github.com/ondreian/gsiv-codex/issues/48)) ([df49385](https://github.com/ondreian/gsiv-codex/commit/df493850d52d87e9b51763ccd98aa05869d4a3e8))
+
 ## [0.15.0](https://github.com/ondreian/gsiv-codex/compare/gsiv-codex-v0.14.0...gsiv-codex-v0.15.0) (2026-12-26)
 
 
