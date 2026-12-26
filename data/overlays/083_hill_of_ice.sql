@@ -56,14 +56,21 @@
 -- shut.
 --
 -- The six pairs are the mapdb's; only milky white with Piety has been seen to
--- open the door. Six pushes is once round: the crown has six words and six
--- tines, and in the pushes measured the word stayed Piety while the stone
--- changed.
+-- open the door. The crown has six tines, each with its own word and stone, so
+-- once round is six pushes at most, probably. The bound is eight.
 --
--- **Not measured:** whether the word is ever another than Piety; whether
--- spells of under 50 mana count, and what the casts between the first and the
--- last answer; how long the door stays open, and whether turning the ring then
--- shuts it. The mapdb also knows "You grasp the top tine and try to turn it,
+-- **The door shuts itself and the pairs move.** Opened from inside on
+-- 2026-12-26, it closed 60 s later (one opening timed): "Suddenly, the crown
+-- and the tines around it begin to spin in opposite directions.  They whirl
+-- around in a blur for a few rotations before coming to rest in new
+-- positions." So no pair can be remembered from one opening to the next.
+-- `look tine` lists all six, such as "The fourth tine is aligned with the word
+-- 'Truth' and is set with a veil iron stone."; `look crown` does not tell the
+-- alignment.
+--
+-- **Not measured:** whether spells of under 50 mana count, and what the casts
+-- between the first and the last answer; whether turning the ring shuts an
+-- open door. The mapdb also knows "You grasp the top tine and try to turn it,
 -- but it won't even budge." and answers it with the touch alone, no mana. What
 -- state the crown is in then is unknown, so it is not published: that answer
 -- ends the recovery.
@@ -75,7 +82,7 @@ INSERT OR REPLACE INTO edge_recovery_steps
   (from_uid, to_uid, command, class_id, seq, action, send, target, mana, expect, again, attempts) VALUES
   (4561131, 4562001, 'go door', 'way-is-closed', 1, 'cycle', 'push tine', '', 0,
    '^Slowly, the stone ring surrounding the crown rotates, finally stopping with the tine set with the (?:reflective glass stone aligned with the word ''Honor''|clear crystal stone aligned with the word ''Truth''|milky white stone aligned with the word ''Piety''|dull grey stone aligned with the word ''Humility''|flawless silver stone aligned with the word ''Faith''|veil iron stone aligned with the word ''Courage'')',
-   '^Slowly, the stone ring surrounding the crown rotates, finally stopping with the tine set with the ', 6),
+   '^Slowly, the stone ring surrounding the crown rotates, finally stopping with the tine set with the ', 8),
   (4561131, 4562001, 'go door', 'way-is-closed', 2, 'mana', '', 'crown', 100,
    '^The aura surrounding the crown flares for a moment, then subsides to a steady brilliance\.', '', 0),
   (4561131, 4562001, 'go door', 'way-is-closed', 3, 'send', 'touch crown', '', 0,
