@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.15.0](https://github.com/ondreian/gsiv-codex/compare/gsiv-codex-v0.14.0...gsiv-codex-v0.15.0) (2026-12-26)
+
+
+### New
+
+* **vocabulary:** which region each gem is found in ([#47](https://github.com/ondreian/gsiv-codex/issues/47)) ([622038f](https://github.com/ondreian/gsiv-codex/commit/622038f8a1cf1451e1434efb1118d7d7f8a8db1b))
+
+
+### Fixed
+
+* **overlays:** "You are already standing." is not a missing exit ([#45](https://github.com/ondreian/gsiv-codex/issues/45)) ([fe87da1](https://github.com/ondreian/gsiv-codex/commit/fe87da1cbddadb27f91d0d481618df1a93c43c33))
+
 ## [0.14.0](https://github.com/ondreian/gsiv-codex/compare/gsiv-codex-v0.13.2...gsiv-codex-v0.14.0) (2026-12-25)
 
 
