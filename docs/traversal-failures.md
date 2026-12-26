@@ -65,6 +65,15 @@ The data never carries a command string. `stand` is `stand` in this game and
 something else in the next, and a free-text remedy would be a way to smuggle
 arbitrary commands into a reviewed data file.
 
+## When one way has a routine of its own
+
+A remedy is for a failure wherever it happens. `edge_recovery_steps`
+(`029_edge_recoveries.sql`) is for one edge: the steps that open that way,
+run only after the game has refused it with that class, in place of the
+class's remedies. Each step carries the answer that means it worked, and
+nothing repeats without a bound. The crown door into the Cavern of Ages is
+the only one so far; `083_hill_of_ice.sql` has its evidence.
+
 ## What this is not
 
 **Not preconditions.** Lich waits out roundtime and stun *before every send*,

@@ -460,3 +460,85 @@ fn gems_say_which_region_they_are_found_in() {
     );
     assert!(not_names.is_empty(), "{not_names:?}");
 }
+
+/// A recovery on a road nobody publishes is never run, and one for a failure
+/// class nobody knows is never asked for. Both look complete in the table.
+#[test]
+fn every_recovery_answers_a_known_failure_on_a_published_edge() {
+    let Some(conn) = codex() else { return };
+    let lost = rows(
+        &conn,
+        "SELECT r.from_uid || ' -> ' || r.to_uid || ' ' || r.command || ': ' || r.class_id
+           FROM edge_recovery_steps r
+          WHERE NOT EXISTS (SELECT 1 FROM edges e
+                             WHERE e.from_uid = r.from_uid AND e.to_uid = r.to_uid
+                               AND e.command = r.command)
+             OR NOT EXISTS (SELECT 1 FROM failure_classes c WHERE c.id = r.class_id)",
+    );
+    assert!(lost.is_empty(), "recoveries nothing can reach: {lost:?}");
+    let unbounded = rows(
+        &conn,
+        "SELECT CAST(seq AS TEXT) FROM edge_recovery_steps
+          WHERE action = 'cycle' AND attempts <= 0",
+    );
+    assert!(unbounded.is_empty(), "steps with no bound: {unbounded:?}");
+}
+
+/// The crown door's patterns against lines the game sent, the answers that
+/// mean it did not work included: a step that takes one of those goes on to
+/// say the name to a shut door.
+#[test]
+fn the_crown_doors_steps_know_its_answers() {
+    let Some(conn) = codex() else { return };
+    let patterns = |column: &str| -> Vec<regex::Regex> {
+        rows(
+            &conn,
+            &format!("SELECT {column} FROM edge_recovery_steps ORDER BY from_uid, to_uid, seq"),
+        )
+        .iter()
+        .map(|p| regex::Regex::new(p).expect("every pattern compiles"))
+        .collect()
+    };
+    let (expect, again) = (patterns("expect"), patterns("again"));
+    let answers = [
+        (
+            "Slowly, the stone ring surrounding the crown rotates, finally stopping with the tine set with the milky white stone aligned with the word 'Piety'.",
+            "Slowly, the stone ring surrounding the crown rotates, finally stopping with the tine set with the dull grey stone aligned with the word 'Piety'.",
+        ),
+        (
+            "You reach out to touch the crown.  As your fingertips trace the outlines of the drakes worked into its surface, it flares blindingly and a tremendous surge of energy flows into you.",
+            "You touch the crown.  It feels hot.",
+        ),
+        (
+            "A deep grinding sound rumbles through the howl of the winds.  Slowly, the stone door begins to rise, drawing upwards into the top of its frame.",
+            "A deep grinding sound rumbles through the howl of the winds.  Slowly, the door begins to close, creeping downwards from the top of its stone frame.  Within a short time, it has closed completely, sealing the entrance into the mountain.",
+        ),
+    ];
+    assert_eq!(expect.len(), answers.len());
+    for (step, (worked, did_not)) in expect.iter().zip(answers) {
+        assert!(step.is_match(worked), "{step} misses {worked:?}");
+        assert!(!step.is_match(did_not), "{step} takes {did_not:?}");
+    }
+    assert!(again[0].is_match(answers[0].1), "a wrong pair turns again");
+    for (pair, right) in [
+        ("reflective glass stone aligned with the word 'Honor'", true),
+        ("clear crystal stone aligned with the word 'Truth'", true),
+        ("flawless silver stone aligned with the word 'Faith'", true),
+        ("dull grey stone aligned with the word 'Humility'", true),
+        ("veil iron stone aligned with the word 'Courage'", true),
+        ("clear crystal stone aligned with the word 'Honor'", false),
+        ("veil iron stone aligned with the word 'Faith'", false),
+    ] {
+        let turned = answers[0]
+            .0
+            .replace("milky white stone aligned with the word 'Piety'", pair);
+        assert_eq!(expect[0].is_match(&turned), right, "{turned}");
+    }
+    assert!(!expect[1].is_match("You touch the crown.  It feels ice-cold."));
+    assert!(!expect[2].is_match("You say, \"Aenatumgana.\""));
+    let priced = rows(
+        &conn,
+        "SELECT send || ': ' || price FROM edge_recovery_steps WHERE price <> ''",
+    );
+    assert_eq!(priced, ["touch crown: all your mana"]);
+}
