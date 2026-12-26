@@ -8,8 +8,8 @@
 -- begins. Two doors, and behind them the only road to the Rift that does not
 -- go through Symbol of Seeking.
 --
--- One of the two is published here. The other is named and left open, because
--- publishing it would need a primitive nobody has yet.
+-- The first is published here with the routine that opens it. The second is
+-- explained in section 2 and published in section 4.
 
 -- 1. The crown at the Top of the World.
 --
@@ -22,55 +22,72 @@
 --      fput 'touch crown'; fput 'say Aenatumgana'; end; move 'go door'
 --
 -- The road is `go door`. Everything else in that line is what you do when the
--- door does not open: rotate the ring until a virtue lines up, pour a hundred
--- mana into the crown a spell at a time, touch it, and name the place.
+-- door does not open, and it is published as the edge's own recovery
+-- (`029_edge_recoveries.sql`), for the refusal "The stone door appears to be
+-- closed.", which is `way-is-closed`. That class's general remedy is wrong
+-- here: `open door` answers "There doesn't seem to be any way to do that."
 --
--- **Walked to, and opened.** On 2026-09-15 a level 100 Ranger stood at the
--- door and did what the Ruby does, in order:
+-- **Never a prelude.** On a charged crown, turning the ring answers "The aura
+-- surrounding the crown fades away." and the mana is lost.
 --
---   go door               -> "The stone door appears to be closed."
---   push tine             -> "...the veil iron stone aligned with the word
---                             'Piety'."           <- wrong pair, push again
---   push tine             -> "...the milky white stone aligned with the word
---                             'Piety'."           <- right pair
---   prepare 650; cast crown  x2  -> "A soft glow surrounds the bas-relief
---                             crown..."  (100 mana, any spells)
---   look crown            -> "The crown is bathed in a brilliant aura."
---   touch crown           -> "You touch the crown.  It feels hot."
---   say Aenatumgana
---   go door               -> [Antechamber, Hill of Ice]
+-- **Measured** at the door by a level 100 Ranger, 2026-09-15:
 --
--- **The pairing is the puzzle and it is easy to miss.** The `until` clause
--- accepts six alignments and only six: reflective glass with Honor, clear
--- crystal with Truth, milky white with Piety, dull grey with Humility,
--- flawless silver with Faith, veil iron with Courage. Each stone must meet its
--- own word. A first attempt here read the loop as "push once, then charge",
--- landed veil iron on Piety, charged the crown to a brilliant aura and found
--- the door still shut -- which looked like a second undiscovered gate and was
--- simply the ring in the wrong place.
+--   push tine         -> "Slowly, the stone ring surrounding the crown
+--                         rotates, finally stopping with the tine set with
+--                         the dull grey stone aligned with the word 'Piety'."
+--                         <- wrong pair, push again
+--   push tine         -> "... the milky white stone aligned with the word
+--                         'Piety'."                            <- right pair
+--   cast crown (50)   -> "A faint aura begins to emanate from the crown."
+--   cast crown (50)   -> "The aura surrounding the crown flares for a moment,
+--                         then subsides to a steady brilliance."
+--   touch crown       -> "You reach out to touch the crown.  As your
+--                         fingertips trace ..."
+--   say Aenatumgana   -> "A deep grinding sound rumbles through the howl of
+--                         the winds.  Slowly, the stone door begins to rise
+--                         ...", and the crown's aura flickers out
+--   go door           -> [Antechamber, Hill of Ice]
 --
--- The charge does not persist: the door was closed on arrival, and `open door`
--- answers "There doesn't seem to be any way to do that", so the `open-the-way`
--- remedy is wrong for this edge.
+-- **The pairing is the puzzle and it is easy to miss.** Each stone must meet
+-- its own word. A first attempt stopped with veil iron on Piety. Each cast
+-- then answered "A soft glow surrounds the bas-relief crown for a moment, but
+-- quickly fades away.", yet a look still said "bathed in a brilliant aura";
+-- the touch answered "You touch the crown.  It feels hot." and the door stayed
+-- shut.
 --
--- **Published without the recovery.** The hundred mana is beyond a walker -- a
--- script cannot see the game's own text and cannot know which spells the
--- character has. Whether the recharge could ever be a prelude is open: a
--- prelude runs every time, and whether `push tine` on an aligned crown
--- rotates it off and shuts an open door has not been measured (urnon#898
--- tests it on GST). Until then `go door` is the road, the recharge is a
--- human's job, and a character who arrives at a cold crown is told by the
--- game: "The stone door appears to be closed" already matches the
--- `way-is-closed` pattern `(?:appears|seems) to be closed\.$`.
+-- The six pairs are the mapdb's; only milky white with Piety has been seen to
+-- open the door. Six pushes is once round: the crown has six words and six
+-- tines, and in the pushes measured the word stayed Piety while the stone
+-- changed.
+--
+-- **Not measured:** whether the word is ever another than Piety; whether
+-- spells of under 50 mana count, and what the casts between the first and the
+-- last answer; how long the door stays open, and whether turning the ring then
+-- shuts it. The mapdb also knows "You grasp the top tine and try to turn it,
+-- but it won't even budge." and answers it with the touch alone, no mana. What
+-- state the crown is in then is unknown, so it is not published: that answer
+-- ends the recovery.
 INSERT OR REPLACE INTO edge_overlays(from_uid, to_uid, command, class, time_ms, source, note) VALUES
   (4561131, 4562001, 'go door', 'walk', 12000, 'manual',
-   'The door under the crown of Aenatumgana, and the only way into the Cavern of Ages. Opens when the crown is charged, which is a property of the crown and not of the character -- measured 2026-09-15: found closed, recharged by hand, walked through. The recharge is push tine until a stone meets its own word, 100 mana cast at the crown, touch crown, say Aenatumgana; it is not published because a walker cannot choose spells; whether it could be a prelude (pushing the tine on an aligned crown may shut an open door) is open until urnon#898 measures it.');
+   'The door under the crown of Aenatumgana, and the only way into the Cavern of Ages. Found closed, it is opened by the edge''s own recovery (edge_recovery_steps): turn the ring until a stone meets its own word, 100 mana at the crown, touch crown, say Aenatumgana. Measured 2026-09-15.');
+
+INSERT OR REPLACE INTO edge_recovery_steps
+  (from_uid, to_uid, command, class_id, seq, action, send, target, mana, expect, again, attempts) VALUES
+  (4561131, 4562001, 'go door', 'way-is-closed', 1, 'cycle', 'push tine', '', 0,
+   '^Slowly, the stone ring surrounding the crown rotates, finally stopping with the tine set with the (?:reflective glass stone aligned with the word ''Honor''|clear crystal stone aligned with the word ''Truth''|milky white stone aligned with the word ''Piety''|dull grey stone aligned with the word ''Humility''|flawless silver stone aligned with the word ''Faith''|veil iron stone aligned with the word ''Courage'')',
+   '^Slowly, the stone ring surrounding the crown rotates, finally stopping with the tine set with the ', 6),
+  (4561131, 4562001, 'go door', 'way-is-closed', 2, 'mana', '', 'crown', 100,
+   '^The aura surrounding the crown flares for a moment, then subsides to a steady brilliance\.', '', 0),
+  (4561131, 4562001, 'go door', 'way-is-closed', 3, 'send', 'touch crown', '', 0,
+   '^You reach out to touch the crown\.', '', 0),
+  (4561131, 4562001, 'go door', 'way-is-closed', 4, 'send', 'say Aenatumgana', '', 0,
+   '^A deep grinding sound rumbles through the howl of the winds\.  Slowly, the stone door begins to rise', '', 0);
 
 INSERT OR REPLACE INTO script_edge_disposition(from_uid, to_uid, excerpt, disposition, reason) VALUES
   (4561131, 4562001,
    ';e unless (move ''go door''); push tine ... cast 100 mana at ''crown'' ... touch crown; say Aenatumgana; end; move ''go door''',
    'overlay',
-   'the road is `go door`; the recharge behind it needs spells a walker cannot choose -- see 083_hill_of_ice.sql');
+   'the road is `go door`, and what opens it is its recovery in edge_recovery_steps -- see 083_hill_of_ice.sql');
 
 -- 2. The Stairs of Ice. Not published, and here is exactly why.
 --
