@@ -1968,7 +1968,7 @@ INSERT OR IGNORE INTO edge_preludes(from_uid, to_uid, command, prelude_id) VALUE
 INSERT OR IGNORE INTO edge_preludes(from_uid, to_uid, command, prelude_id) VALUES (4292060, 4292051, 'go crevice', 'search-for-the-exit');
 INSERT OR IGNORE INTO edge_preludes(from_uid, to_uid, command, prelude_id) VALUES (4490010, 4490012, 'go panel', 'search-for-the-exit');
 INSERT OR IGNORE INTO edge_preludes(from_uid, to_uid, command, prelude_id) VALUES (4490013, 13010026, 'go opening', 'search-for-the-exit');
-INSERT OR IGNORE INTO edge_preludes(from_uid, to_uid, command, prelude_id) VALUES (4562044, 4562040, 'swim crevice', 'search-for-the-exit');
+INSERT OR IGNORE INTO edge_preludes(from_uid, to_uid, command, prelude_id) VALUES (4562044, 4562040, 'swim crevice', 'search-the-wall');
 INSERT OR IGNORE INTO edge_preludes(from_uid, to_uid, command, prelude_id) VALUES (4563011, 4565001, 'go snowy path', 'search-for-the-exit');
 INSERT OR IGNORE INTO edge_preludes(from_uid, to_uid, command, prelude_id) VALUES (4563019, 4563020, 'go trail', 'search-for-the-exit');
 INSERT OR IGNORE INTO edge_preludes(from_uid, to_uid, command, prelude_id) VALUES (4576023, 4576025, 'go glade', 'search-for-the-exit');
@@ -1999,7 +1999,7 @@ INSERT OR IGNORE INTO edge_preludes(from_uid, to_uid, command, prelude_id) VALUE
 INSERT OR IGNORE INTO edge_preludes(from_uid, to_uid, command, prelude_id) VALUES (13030078, 13030079, 'go tunnel', 'search-for-the-exit');
 INSERT OR IGNORE INTO edge_preludes(from_uid, to_uid, command, prelude_id) VALUES (13050015, 13050021, 'go path', 'search-for-the-exit');
 INSERT OR IGNORE INTO edge_preludes(from_uid, to_uid, command, prelude_id) VALUES (13150204, 13150220, 'go gap', 'search-for-the-exit');
-INSERT OR IGNORE INTO edge_preludes(from_uid, to_uid, command, prelude_id) VALUES (13302153, 13302159, 'go tunnel', 'search-for-the-exit');
+INSERT OR IGNORE INTO edge_preludes(from_uid, to_uid, command, prelude_id) VALUES (13302153, 13302159, 'go tunnel', 'search-the-tunnel');
 INSERT OR IGNORE INTO edge_preludes(from_uid, to_uid, command, prelude_id) VALUES (13302159, 13302153, 'go tunne', 'search-for-the-exit');
 INSERT OR IGNORE INTO edge_preludes(from_uid, to_uid, command, prelude_id) VALUES (14003003, 14003100, 'go footpath', 'search-for-the-exit');
 INSERT OR IGNORE INTO edge_preludes(from_uid, to_uid, command, prelude_id) VALUES (14009041, 14009017, 'go crevice', 'search-for-the-exit');

@@ -363,13 +363,7 @@ fn statements(body: &str) -> Option<(Vec<&'static str>, String)> {
             let [first, second] = parts.as_slice() else {
                 return None;
             };
-            // `search` or `search wall` -- the same prelude either way. The
-            // noun says where to look and the walker looks there; what matters
-            // to the route is that the exit is not visible until you do.
-            if !is_search(unquote(first)?) {
-                return None;
-            }
-            preludes.push("search-for-the-exit");
+            preludes.push(search_prelude(unquote(first)?)?);
             if moved.replace(unquote(second)?.to_string()).is_some() {
                 return None;
             }
@@ -384,8 +378,8 @@ fn statements(body: &str) -> Option<(Vec<&'static str>, String)> {
                 // two sources for one rule. On any other command a guard
                 // changes what happens and the body stays unhandled.
                 "kneel" => preludes.push("kneel-to-fit"),
-                other if guard.is_empty() && is_search(other) => {
-                    preludes.push("search-for-the-exit")
+                other if guard.is_empty() && search_prelude(other).is_some() => {
+                    preludes.extend(search_prelude(other))
                 }
                 // Housekeeping the walker does anyway.
                 "stand" if guard.is_empty() => {}
@@ -459,15 +453,19 @@ fn statements(body: &str) -> Option<(Vec<&'static str>, String)> {
     moved.map(|m| (preludes, m))
 }
 
-/// `search`, or `search` at something.
+/// The prelude for `search`, or for `search` at something.
 ///
-/// The Pool's crevice is only there once you `search wall`, which is the same
-/// fact about the room as a bare `search` -- the exit is not visible until you
-/// look. Taking only the bare form left that edge unpublished and the Cavern of
-/// Ages a step further away.
-fn is_search(command: &str) -> bool {
-    let c = command.trim();
-    c == "search" || c.starts_with("search ")
+/// The noun matters: at the Pool, `search` alone finds nothing however often
+/// it is sent, and `search wall` finds the crevice the first time. Each noun is
+/// its own prelude, and one nobody has named yet leaves its edge unhandled
+/// rather than published with a search that never works.
+fn search_prelude(command: &str) -> Option<&'static str> {
+    match command.trim() {
+        "search" => Some("search-for-the-exit"),
+        "search wall" => Some("search-the-wall"),
+        "search tunnel" => Some("search-the-tunnel"),
+        _ => None,
+    }
 }
 
 /// Is this command a way out of a room, rather than something you do in one?
@@ -1107,6 +1105,16 @@ mod tests {
         assert_eq!(
             statements(";e multifput 'search', 'go alleyway'"),
             Some((vec!["search-for-the-exit"], "go alleyway".to_string()))
+        );
+        // The noun is kept: a bare `search` finds nothing there.
+        assert_eq!(
+            statements(";e fput 'search wall'; move 'swim crevice'; sleep 1; waitrt?"),
+            Some((vec!["search-the-wall"], "swim crevice".to_string()))
+        );
+        assert_eq!(
+            statements(";e fput 'search statue'; move 'go panel'"),
+            None,
+            "a search nobody has written a prelude for"
         );
         // Double quotes, which the old recogniser never handled.
         assert_eq!(
