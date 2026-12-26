@@ -524,4 +524,17 @@ fn the_crown_doors_steps_know_its_answers() {
         assert!(!step.is_match(did_not), "{step} takes {did_not:?}");
     }
     assert!(again[0].is_match(answers[0].1), "a wrong pair turns again");
+    for (pair, right) in [
+        ("reflective glass stone aligned with the word 'Honor'", true),
+        ("clear crystal stone aligned with the word 'Truth'", true),
+        ("flawless silver stone aligned with the word 'Faith'", true),
+        ("clear crystal stone aligned with the word 'Honor'", false),
+        ("veil iron stone aligned with the word 'Faith'", false),
+    ] {
+        let turned = answers[0]
+            .0
+            .replace("milky white stone aligned with the word 'Piety'", pair);
+        assert_eq!(expect[0].is_match(&turned), right, "{turned}");
+    }
+    assert!(!expect[2].is_match("You touch the crown.  It feels ice-cold."));
 }

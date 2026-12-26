@@ -55,28 +55,42 @@
 -- the touch answered "You touch the crown.  It feels hot." and the door stayed
 -- shut.
 --
--- The six pairs are the mapdb's; only milky white with Piety has been seen to
--- open the door. The crown has six tines, each with its own word and stone, so
--- once round is six pushes at most, probably. The bound is eight.
+-- **How the ring turns**, 2026-12-26. Six tines, each with a word and a stone,
+-- and `look tine` lists all six pairs: "The fourth tine is aligned with the
+-- word 'Truth' and is set with a veil iron stone." A push moves every stone
+-- one tine on and leaves the words, so its answer names the same word each
+-- time and a new stone. The order of both is fixed, so when one pair is right
+-- all six are. From a wrong start that is five pushes at most; from a right
+-- one, pushed without looking first, six. The stones sometimes shift by
+-- themselves between openings, so the bound is eight.
 --
--- **The door shuts itself and the pairs move.** Opened from inside on
--- 2026-12-26, it closed 60 s later (one opening timed): "Suddenly, the crown
--- and the tines around it begin to spin in opposite directions.  They whirl
--- around in a blur for a few rotations before coming to rest in new
--- positions." So no pair can be remembered from one opening to the next.
--- `look tine` lists all six, such as "The fourth tine is aligned with the word
--- 'Truth' and is set with a veil iron stone."; `look crown` does not tell the
--- alignment.
+-- The word a push names differs between openings: Honor, Truth, Faith and
+-- Piety were seen. Reflective glass with Honor, clear crystal with Truth,
+-- milky white with Piety and flawless silver with Faith each opened the door;
+-- the other two pairs are the mapdb's, and `look tine` showed them beside a
+-- right one.
 --
--- **Not measured:** whether spells of under 50 mana count, and what the casts
--- between the first and the last answer; whether turning the ring shuts an
--- open door. The mapdb also knows "You grasp the top tine and try to turn it,
--- but it won't even budge." and answers it with the touch alone, no mana. What
--- state the crown is in then is unknown, so it is not published: that answer
--- ends the recovery.
+-- **The door shuts itself** 60 s after it opens (one opening timed), and the
+-- crown spins to a new place: "Suddenly, the crown and the tines around it
+-- begin to spin in opposite directions." No pair can be remembered.
+--
+-- **The charge does not open it; it spares your mana.** On a right pair with
+-- no charge, the touch says first "You feel your energy level ebb as power
+-- drains from within you.", then the same "You reach out to touch the
+-- crown.", and the door opens. It took all the mana there was: 382 to 0, and
+-- 71 to 0. With the crown charged the touch took none. On a wrong pair with
+-- no charge the answer is "You touch the crown.  It feels ice-cold." and
+-- nothing is taken. Saying the word without a touch does nothing.
+--
+-- **Not measured:** a touch with 0 mana; whether spells of under 50 mana
+-- charge the crown, and what the casts between the first and the last answer;
+-- whether turning the ring shuts an open door. The mapdb also knows "You grasp
+-- the top tine and try to turn it, but it won't even budge." and answers it
+-- with the touch alone, no mana. What state the crown is in then is unknown,
+-- so it is not published: that answer ends the recovery.
 INSERT OR REPLACE INTO edge_overlays(from_uid, to_uid, command, class, time_ms, source, note) VALUES
   (4561131, 4562001, 'go door', 'walk', 12000, 'manual',
-   'The door under the crown of Aenatumgana, and the only way into the Cavern of Ages. Found closed, it is opened by the edge''s own recovery (edge_recovery_steps): turn the ring until a stone meets its own word, 100 mana at the crown, touch crown, say Aenatumgana. Measured 2026-09-15.');
+   'The door under the crown of Aenatumgana, and the only way into the Cavern of Ages. Found closed, it is opened by the edge''s own recovery (edge_recovery_steps): turn the ring until a stone meets its own word, 100 mana at the crown (without it the touch takes all you have), touch crown, say Aenatumgana. Measured 2026-09-15 and 2026-12-26.');
 
 INSERT OR REPLACE INTO edge_recovery_steps
   (from_uid, to_uid, command, class_id, seq, action, send, target, mana, expect, again, attempts) VALUES

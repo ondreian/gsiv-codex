@@ -4,8 +4,7 @@
 -- happens: a closed way is opened with `open`. Some ways have a routine of
 -- their own instead. The stone door under the crown of Aenatumgana answers
 -- `open door` with "There doesn't seem to be any way to do that." and opens
--- to a ring turned until a stone meets its word, a hundred mana, a touch and
--- a name.
+-- to a ring turned until a stone meets its word, a touch and a name.
 --
 -- So a recovery hangs on one edge and answers one failure class. A client
 -- runs it only after the game has refused the move that way, in place of that
