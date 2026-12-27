@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.17.0](https://github.com/ondreian/gsiv-codex/compare/gsiv-codex-v0.16.0...gsiv-codex-v0.17.0) (2026-12-27)
+
+
+### New
+
+* **connectors:** a step that is sent until the game says stop ([#52](https://github.com/ondreian/gsiv-codex/issues/52)) ([0528964](https://github.com/ondreian/gsiv-codex/commit/0528964302d916dcf3e5cbd1f222ab415715c839))
+
+
+### Fixed
+
+* **extract:** a search says where to look ([#50](https://github.com/ondreian/gsiv-codex/issues/50)) ([df7f325](https://github.com/ondreian/gsiv-codex/commit/df7f325c92177633bf59da0277254e1ad9d58008))
+
 ## [0.16.0](https://github.com/ondreian/gsiv-codex/compare/gsiv-codex-v0.15.0...gsiv-codex-v0.16.0) (2026-12-26)
 
 
