@@ -120,9 +120,8 @@ INSERT INTO connector_conditions(connector_id, condition_id) VALUES
 --
 --   "You feel every shred of yourself torn to tiny pieces and reformed..."
 --
--- and then stands you up. Neither is recorded. The loop is retry, which a
--- client does by checking the room id rather than the prose, and the stand is
--- `must-be-standing` in the failure vocabulary: a postlude repairing a state
+-- and then stands you up. The loop is the step's `repeat`. The stand is not
+-- recorded: it is `must-be-standing` in the failure vocabulary: a postlude repairing a state
 -- the recovery already repairs is a second mechanism for one problem.
 --
 -- Only the way IN. Every exit is one Ruby program carrying an array of 60
@@ -161,16 +160,20 @@ INSERT INTO connector_destinations(connector_id, kind, to_uid, cost_ms) VALUES
   ('sphere:rift', 'fixed', 4567001, 30000),
   ('sphere:rift', 'fixed', 4568001, 30000);
 
-INSERT INTO connector_steps(connector_id, kind, to_uid, seq, command, expect, timeout_ms) VALUES
-  ('sphere:rift', 'fixed', 4566001, 0, 'go sphere', '', 0),
+-- Measured in the fog, 2026-12-26: a `north` every 1.5 s was answered "You are
+-- surrounded by an ethereal fog." until the line below, about 23 s after the
+-- first. The Rift came 12 s and 30 s after that line with nothing more sent.
+-- 110 s of only waiting left the character in the fog.
+INSERT INTO connector_steps(connector_id, kind, to_uid, seq, command, expect, timeout_ms, action) VALUES
+  ('sphere:rift', 'fixed', 4566001, 0, 'go sphere', '', 0, 'send'),
   ('sphere:rift', 'fixed', 4566001, 1, 'north',
-   'You feel every shred of yourself torn to tiny pieces and reformed', 30000),
-  ('sphere:rift', 'fixed', 4567001, 0, 'go sphere', '', 0),
+   'You feel every shred of yourself torn to tiny pieces and reformed', 60000, 'repeat'),
+  ('sphere:rift', 'fixed', 4567001, 0, 'go sphere', '', 0, 'send'),
   ('sphere:rift', 'fixed', 4567001, 1, 'west',
-   'You feel every shred of yourself torn to tiny pieces and reformed', 30000),
-  ('sphere:rift', 'fixed', 4568001, 0, 'go sphere', '', 0),
+   'You feel every shred of yourself torn to tiny pieces and reformed', 60000, 'repeat'),
+  ('sphere:rift', 'fixed', 4568001, 0, 'go sphere', '', 0, 'send'),
   ('sphere:rift', 'fixed', 4568001, 1, 'east',
-   'You feel every shred of yourself torn to tiny pieces and reformed', 30000);
+   'You feel every shred of yourself torn to tiny pieces and reformed', 60000, 'repeat');
 
 -- ---------------------------------------------------------------------------
 -- Out of the Hinterwilds, by caravan
