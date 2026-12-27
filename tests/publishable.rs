@@ -429,6 +429,38 @@ fn already_standing_is_not_a_missing_exit() {
     }
 }
 
+/// One command does not cross the fog into the Rift, and neither does waiting:
+/// each way in is walked until the game says the character came apart.
+#[test]
+fn the_fog_is_walked_until_it_lets_go() {
+    let Some(conn) = codex() else { return };
+    let walked = rows(
+        &conn,
+        "SELECT to_uid || ' ' || command FROM connector_steps
+          WHERE connector_id = 'sphere:rift' AND action = 'repeat'
+            AND 'You feel every shred of yourself torn to tiny pieces and reformed...'
+                LIKE expect || '%'
+          ORDER BY 1",
+    );
+    assert_eq!(walked, ["4566001 north", "4567001 west", "4568001 east"]);
+}
+
+/// What the ring in the Hill of Ice says to a character with both hands full.
+#[test]
+fn a_hand_to_free_is_hands_full() {
+    let Some(conn) = codex() else { return };
+    let full = rows(
+        &conn,
+        "SELECT pattern FROM failure_patterns WHERE class_id = 'hands-full'",
+    );
+    assert!(
+        full.iter().any(|p| regex::Regex::new(p)
+            .unwrap()
+            .is_match("You will need to free up a hand first.")),
+        "{full:?}"
+    );
+}
+
 /// A bounty's gem is looked up by the name the game gives it, without its
 /// article, and a gem of one place must not also say `Any`.
 #[test]

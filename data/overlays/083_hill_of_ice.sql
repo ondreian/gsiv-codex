@@ -160,8 +160,11 @@ UPDATE script_edge_disposition
 -- The road out is the brass ring on its chain -- pull until the stone door
 -- grinds up, then walk through -- published here with the `pull-the-ring`
 -- prelude. Lich empties its hands first and fills them after; nothing here can
--- say that yet, so a character with both hands full gets told by the game,
--- whose words the `hands-full` class already knows.
+-- say that yet, so a character with both hands full gets told by the game:
+-- "You will need to free up a hand first." (2026-12-26). lich's move() has no
+-- pattern for those words, so the `hands-full` class learns them here.
+INSERT OR IGNORE INTO failure_patterns(class_id, pattern) VALUES
+  ('hands-full', '^You will need to free up a hand first\.');
 INSERT OR REPLACE INTO edge_overlays(from_uid, to_uid, command, class, time_ms, source, note) VALUES
   (4562001, 4561131, 'go door', 'walk', 12000, 'manual',
    'Out of the Hill of Ice: pull the brass ring until the stone door rises, then go door. Lich empties both hands before pulling and refills them after, which nothing here can express -- the hands-full failure class catches the refusal instead.');
