@@ -1,8 +1,13 @@
 {
-  "enabled": true,
   "checkpoints": {
     "primary": {
       "type": "git-refs"
     }
-  }
+  },
+  "disable_session_intent": true,
+  "enabled": true,
+  "strategy_options": {
+    "push_sessions": false
+  },
+  "telemetry": false
 }
