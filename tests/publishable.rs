@@ -379,6 +379,25 @@ fn creatures_carry_the_numbers_a_hunt_is_priced_with() {
     );
 }
 
+/// A row above its creature's listed top is somebody else's blow. The one
+/// exception has two swings, both read by eye.
+#[test]
+fn a_usual_swing_is_no_stronger_than_the_top_one() {
+    let Some(conn) = codex() else { return };
+    let over = rows(
+        &conn,
+        "SELECT s.creature FROM creature_swings s JOIN creature_attacks a USING (creature)
+          WHERE a.roll = 'as' GROUP BY s.creature HAVING s.usual_as > 1.15 * max(a.hi)",
+    );
+    assert_eq!(over, ["fulminating stormborn primordial"]);
+    let knight = rows(
+        &conn,
+        "SELECT CAST(usual_as AS TEXT) FROM creature_swings
+          WHERE creature = 'infernal death knight'",
+    );
+    assert_eq!(knight.len(), 1);
+}
+
 /// A blow is priced with its AvD against the armor it lands on, so an
 /// artifact whose AvD harvest came back empty prices every swing as if armor
 /// did not matter.
