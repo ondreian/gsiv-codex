@@ -106,6 +106,10 @@ const MIGRATIONS: &[(&str, &str)] = &[
         "030_repeat_step",
         include_str!("../schema/030_repeat_step.sql"),
     ),
+    (
+        "031_creature_bodies",
+        include_str!("../schema/031_creature_bodies.sql"),
+    ),
 ];
 
 /// How many migrations this build knows.
