@@ -41,6 +41,9 @@ pub struct Creature {
     /// `None` where the creature has no fixed level, not where nobody
     /// measured one: the Grimswarm scale to whoever meets them.
     pub level: Option<u32>,
+    /// Whether it has no body, from lich's `otherclass`
+    /// (`schema/031_creature_bodies.sql`). `None` where no tag says.
+    pub bodiless: Option<bool>,
     /// Habitat name to the room ranges it was measured in.
     pub habitats: BTreeMap<String, Vec<(u64, u64)>>,
     /// Everything it attacks with, in lich's six lists.
@@ -242,6 +245,28 @@ fn area_entries(block: &str) -> Vec<(String, Vec<(u64, u64)>)> {
     out
 }
 
+/// The life class among the `otherclass` tags. `Magical`, `Extraplanar`,
+/// `Element-based` and the like say nothing about a body, and neither does a
+/// bare `Undead`, so those alone are `None` rather than a guess.
+fn bodiless(text: &str) -> Option<bool> {
+    // Scanned to the `]` rather than read with `block`: the source writes this
+    // list on one line as well as on several.
+    let (_, rest) = text.split_once("\n  otherclass: [")?;
+    let (list, _) = rest.split_once(']')?;
+    // Every other piece between quotes is a tag.
+    let tags: Vec<String> = list.split('"').skip(1).step_by(2).map(match_key).collect();
+    if tags.iter().any(|t| t == "non corporeal undead") {
+        Some(true)
+    } else if tags
+        .iter()
+        .any(|t| t == "living" || t == "corporeal undead")
+    {
+        Some(false)
+    } else {
+        None
+    }
+}
+
 /// Read one creature file.
 pub fn parse_one(text: &str) -> Result<Creature, String> {
     let name = top_level(text, "name")
@@ -352,6 +377,7 @@ pub fn parse_one(text: &str) -> Result<Creature, String> {
         name,
         noun,
         level,
+        bodiless: bodiless(text),
         habitats,
         attacks,
         defense,
@@ -474,13 +500,21 @@ pub fn harvest(dir: &Path) -> Result<Harvest, Box<dyn std::error::Error>> {
     Ok(out)
 }
 
-/// The three TSVs, in the order the loader applies them: a child table never
+/// The TSVs, in the order the loader applies them: a child table never
 /// arrives before the parent its foreign key needs.
 pub fn to_tsv(harvest: &Harvest) -> BTreeMap<&'static str, String> {
     let mut creatures = String::new();
     for c in &harvest.creatures {
         let level = c.level.map_or_else(|| r"\N".to_string(), |l| l.to_string());
         let _ = writeln!(creatures, "{}\t{}\t{}", c.name, c.noun, level);
+    }
+
+    // A row only where the answer is known: absent is unknown.
+    let mut bodies = String::new();
+    for c in &harvest.creatures {
+        if let Some(bodiless) = c.bodiless {
+            let _ = writeln!(bodies, "{}\t{}", c.name, u8::from(bodiless));
+        }
     }
 
     // Habitats are collected across creatures: two creatures naming the same
@@ -561,6 +595,7 @@ pub fn to_tsv(harvest: &Harvest) -> BTreeMap<&'static str, String> {
         ("073_creature_attacks.tsv", attacks),
         ("074_creature_defenses.tsv", defenses),
         ("075_creature_tds.tsv", tds),
+        ("076_creature_bodies.tsv", bodies),
     ])
 }
 
@@ -931,6 +966,36 @@ mod tests {
             )
             .expect("grimswarm");
         assert_eq!(level, None);
+    }
+
+    #[test]
+    fn the_committed_bodies_say_who_has_none() {
+        let conn = crate::schema::open_in_memory().expect("open");
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("data/vocabulary");
+        for name in ["070_creatures.tsv", "076_creature_bodies.tsv"] {
+            crate::tsv::load(&conn, &dir.join(name)).unwrap_or_else(|e| panic!("{name}: {e}"));
+        }
+        let bodiless = |who: &str| -> Option<bool> {
+            conn.query_row(
+                "SELECT b.bodiless FROM creatures c
+                   LEFT JOIN creature_bodies b ON b.creature = c.name
+                  WHERE c.name = ?1",
+                [who],
+                |row| row.get(0),
+            )
+            .unwrap_or_else(|e| panic!("{who}: {e}"))
+        };
+        assert_eq!(bodiless("flickering mist-wreathed banshee"), Some(true));
+        assert_eq!(bodiless("gaudy phantasmic conjurer"), Some(true));
+        assert_eq!(bodiless("cadaverous tatterdemalion ghast"), Some(false));
+        assert_eq!(bodiless("fire elemental"), None);
+    }
+
+    /// The source writes the list on one line in places, and spells it two ways.
+    #[test]
+    fn a_one_line_otherclass_is_read() {
+        let text = "{\n  name: \"x\",\n  otherclass: [\"Non Corporeal undead\"],\n}";
+        assert_eq!(parse_one(text).expect("parses").bodiless, Some(true));
     }
 
     #[test]

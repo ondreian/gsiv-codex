@@ -377,6 +377,11 @@ fn creatures_carry_the_numbers_a_hunt_is_priced_with() {
         defending >= Some(500),
         "creatures with a measured melee DS: {defending:?}"
     );
+    // Unknown is no row, so an empty harvest would read as "nobody knows".
+    let bodiless = count("SELECT CAST(COUNT(*) AS TEXT) FROM creature_bodies WHERE bodiless = 1");
+    let bodied = count("SELECT CAST(COUNT(*) AS TEXT) FROM creature_bodies WHERE bodiless = 0");
+    assert!(bodiless >= Some(50), "bodiless creatures: {bodiless:?}");
+    assert!(bodied >= Some(400), "creatures with a body: {bodied:?}");
 }
 
 /// A blow is priced with its AvD against the armor it lands on, so an
